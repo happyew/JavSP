@@ -72,7 +72,8 @@ def import_crawlers():
                 import_name = 'javsp.web.' + name
                 __import__(import_name)
                 valid_mods.append(import_name)  # 抓取器有效: 使用完整模块路径，便于程序实际使用
-            except ModuleNotFoundError:
+            except Exception as e:
+                logger.warning('抓取器' + name + ': ' + str(e))
                 unknown_mods.append(name)       # 抓取器无效: 仅使用模块名，便于显示
     if unknown_mods:
         logger.warning('配置的抓取器无效: ' + ', '.join(unknown_mods))
