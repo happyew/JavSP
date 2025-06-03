@@ -39,12 +39,15 @@ def read_proxy():
 # 处理网络请求的类，它带有默认的属性，但是也可以在各个抓取器模块里进行进行定制
 class Request():
     """作为网络请求出口并支持各个模块定制功能"""
-    def __init__(self, use_scraper=False) -> None:
+    def __init__(self, use_scraper=False, use_proxy=True) -> None:
         # 必须使用copy()，否则各个模块对headers的修改都将会指向本模块中定义的headers变量，导致只有最后一个对headers的修改生效
         self.headers = headers.copy()
         self.cookies = {}
 
-        self.proxies = read_proxy()
+        if use_proxy:
+            self.proxies = read_proxy()
+        else:
+            self.proxies = {}
         self.timeout = Cfg().network.timeout.total_seconds()
         if not use_scraper:
             self.scraper = None

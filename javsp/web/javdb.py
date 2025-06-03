@@ -13,14 +13,14 @@ from javsp.chromium import get_browsers_cookies
 
 
 # 初始化Request实例。使用scraper绕过CloudFlare后，需要指定网页语言，否则可能会返回其他语言网页，影响解析
-request = Request(use_scraper=True)
+request = Request(use_scraper=True, use_proxy=False)
 request.headers['Accept-Language'] = 'zh-CN,zh;q=0.9,zh-TW;q=0.8,en-US;q=0.7,en;q=0.6,ja;q=0.5'
 
 logger = logging.getLogger(__name__)
 genre_map = GenreMap('data/genre_javdb.csv')
 permanent_url = 'https://javdb.com'
 if Cfg().network.proxy_server is not None:
-    base_url = permanent_url
+    base_url = str(Cfg().network.proxy_free[CrawlerID.javdb])
 else:
     base_url = str(Cfg().network.proxy_free[CrawlerID.javdb])
 

@@ -1,6 +1,7 @@
 from configparser import ConfigParser
 from argparse import ArgumentParser
 import re
+import sys
 
 arg_parser = ArgumentParser(
     prog='config migration',
