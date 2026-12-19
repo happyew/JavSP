@@ -46,14 +46,16 @@ MONTHS = {
 
 
 def code_key(code: str) -> str:
-    """归一化番号，使 THZA-06 与 THZA-006 视为同一番号。"""
+    """归一化番号，使 THZA-06 与 THZA-006、300NTK-760 与 NTK-760 视为同一番号。"""
     code = re.sub(r"\s+", "", (code or "")).upper()
     prefix, sep, num = code.rpartition("-")
     if sep and prefix and num.isdigit():
+        prefix = re.sub(r"^\d+", "", prefix) or prefix
         return f"{prefix}-{int(num)}"
     m = re.match(r"^([A-Z0-9]*?[A-Z])0*(\d+)$", code)
     if m:
-        return f"{m.group(1)}-{int(m.group(2))}"
+        prefix = re.sub(r"^\d+", "", m.group(1)) or m.group(1)
+        return f"{prefix}-{int(m.group(2))}"
     return code
 
 
@@ -162,6 +164,16 @@ class AvbaseScraper:
             ((data or {}).get("props") or {}).get("pageProps", {}).get("works")
             or []
         )
+        if not works and "-" in code:
+            # 部分番号（如 300NTK-760）用无连字符形式才能搜到
+            alt_html = self.fetch_html(
+                f"{BASE_URL}/works", params={"q": code.replace("-", "")}
+            )
+            alt_data = extract_next_data(alt_html) if alt_html else None
+            works = (
+                ((alt_data or {}).get("props") or {}).get("pageProps", {}).get("works")
+                or []
+            )
         if not works:
             return None, "not_found"
         qk = code_key(code)
@@ -182,9 +194,11 @@ class AvbaseScraper:
     def fetch_detail(self, work_summary: dict):
         prefix = work_summary.get("prefix")
         work_id = work_summary.get("work_id")
-        if not prefix or not work_id:
+        if not work_id:
             return None
-        url = f"{BASE_URL}/works/{prefix}:{work_id}"
+        # 部分作品（如素人/amateur 系列）没有 prefix，详情页路径是 /works/<work_id>
+        slug = f"{prefix}:{work_id}" if prefix else work_id
+        url = f"{BASE_URL}/works/{slug}"
         html_text = self.fetch_html(url)
         if not html_text:
             return None

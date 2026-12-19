@@ -38,6 +38,7 @@ class CrawlerID(str, Enum):
     prestige = 'prestige'
     arzon = 'arzon'
     arzon_iv = 'arzon_iv'
+    avbase = 'avbase'
 
 class Network(BaseConfig):
     proxy_server: Url | None
