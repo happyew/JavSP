@@ -19,8 +19,8 @@ scanner:
   # 匹配番号时忽略小于指定大小的文件
   # 格式要求：https://docs.pydantic.dev/2.0/usage/types/bytesize/
   minimum_size: 232MiB
-  skip_nfo_dir: yes
-  manual: yes
+  skip_nfo_dir: no
+  manual: no
 ################################
 network:
   # 设置代理服务器地址，支持 http, socks5/socks5h 代理，比如'http://127.0.0.1:1080'
@@ -29,9 +29,9 @@ network:
   # 各个站点的免代理地址。地址失效时软件会自动尝试获取新地址，你也可以手动设置
   proxy_free:
     avsox: 'https://avsox.click'
-    javbus: 'https://www.buscdn.ink'
-    javdb: 'https://javdb457.com'
-    javlib: 'https://www.r86m.com'
+    javbus: 'https://www.cdnbus.bond'
+    javdb: 'https://javdb565.com'
+    javlib: 'https://www.z93j.com'
   # 网络问题导致抓取数据失败时的重试次数，通常3次就差不多了
   retry: 3
   # https://en.wikipedia.org/wiki/ISO_8601#Durations
@@ -42,8 +42,8 @@ crawler:
   # 要使用的爬虫列表（汇总数据时从前到后进行）
   # airav avsox avwiki fanza fc2 fc2fan javbus javdb javlib javmenu jav321 mgstage prestige arzon arzon_iv
   selection:
-    normal: [airav, avsox, javbus, javdb, javlib, jav321, mgstage, prestige]
-    fc2: [fc2, avsox, javdb, javmenu, fc2ppvdb]
+    normal: [javlib, javbus, jav321, mgstage, prestige]
+    fc2: [fc2, javmenu, fc2ppvdb]
     cid: [fanza]
     getchu: [dl_getchu]
     gyutto: [gyutto]
@@ -143,7 +143,7 @@ summarizer:
 
   extra_fanarts:
     # 是否下载剧照？
-    enabled: true
+    enabled: false
     # 间隔的两次封面爬取请求之间应该间隔多久
     scrap_interval: PT1.5S
 
@@ -184,7 +184,7 @@ translator:
   # 是否翻译各个字段
   fields: 
     # 是否翻译标题
-    title: true
+    title: false
     # 是否翻译剧情简介
     plot: true
   
@@ -193,6 +193,6 @@ other:
   # 是否在stdin/stdout进行交互
   interactive: true
   # 是否允许检查更新。如果允许，在有新版本时会显示提示信息和新版功能
-  check_update: true
+  check_update: false
   # 是否允许检查到新版本时自动下载
   auto_update: false
